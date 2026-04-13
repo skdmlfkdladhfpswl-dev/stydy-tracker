@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Auth View -->
+        <div id="auth-view" class="view">
+            <div class="card">
+                <h1 id="auth-title">로그인</h1>
+                <form id="auth-form">
+                    <div class="form-group">
+                        <label for="email">이메일</label>
+                        <input type="email" id="email" required placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">비밀번호</label>
+                        <input type="password" id="password" required placeholder="비밀번호를 입력하세요">
+                    </div>
+                    <button type="submit" id="auth-submit" class="btn primary">로그인</button>
+                </form>
+                <p class="toggle-text">
+                    <span id="toggle-msg">계정이 없으신가요?</span>
+                    <a href="#" id="toggle-auth">회원가입</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view hidden">
+            <header>
+                <h1>Study Tracker</h1>
+                <div class="user-info">
+                    <span id="user-email"></span>
+                    <button id="logout-btn" class="btn outline small">로그아웃</button>
+                </div>
+            </header>
+
+            <main>
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <h3>총 공부 시간</h3>
+                        <p id="total-duration">0분</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>공부 횟수</h3>
+                        <p id="total-sessions">0회</p>
+                    </div>
+                </section>
+
+                <section class="log-section">
+                    <div class="card">
+                        <h2>새 기록 추가</h2>
+                        <form id="log-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="study-date">날짜</label>
+                                    <input type="date" id="study-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="duration">시간 (분)</label>
+                                    <input type="number" id="duration" required min="1" placeholder="60">
+                                </div>
+                                <button type="submit" class="btn primary">추가</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="history-section">
+                    <div class="card">
+                        <h2>최근 공부 내역</h2>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>날짜</th>
+                                        <th>시간(분)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-list">
+                                    <!-- 기록이 여기에 추가됩니다 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
